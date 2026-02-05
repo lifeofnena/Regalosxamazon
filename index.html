@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reseñas de Amazon | Productos GRATIS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* (Tu CSS original, con añadidos para modal y botones) */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+            --success: #10b981;
+            --whatsapp: #25d366;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animaciones */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.8); }
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: slideIn 0.8s ease-out forwards;
+        }
+
+        /* Header/Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #0f172a);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(236, 72, 153, 0.2);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            animation: pulse-glow 2s infinite;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .benefits-hero {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+
+        .benefit-item i {
+            color: var(--success);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(99,102,241,0.6); }
+
+        /* WhatsApp-style button (green) */
+        .cta-wa {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            background: linear-gradient(135deg, var(--whatsapp), #128c7e);
+            color: white;
+            padding: 0.9rem 1.4rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+        }
+        .cta-wa:hover { transform: translateY(-3px); }
+
+        /* PDF validation button (secondary style) */
+        .cta-validate {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            background: linear-gradient(135deg, #111827, #374151);
+            color: white;
+            padding: 0.9rem 1.4rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 1px solid rgba(255,255,255,0.06);
+            cursor: pointer;
+        }
+        .cta-validate:hover { transform: translateY(-3px); }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 1rem;
+        }
+        .modal-backdrop.show { display: flex; }
+
+        .modal {
+            width: 100%;
+            max-width: 520px;
+            background: linear-gradient(180deg, #0b1220, #071029);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.06);
+            padding: 1.25rem;
+            box-shadow: 0 10px 40px rgba(2,6,23,0.7);
+            color: var(--light);
+        }
+        .modal h3 { margin-bottom: 0.5rem; font-size: 1.25rem; }
+        .modal p { color: var(--gray); margin-bottom: 1rem; }
+        .modal .field { margin-bottom: 0.75rem; }
+        .modal label { display:block; font-size: 0.9rem; margin-bottom: 0.25rem; color: var(--gray); }
+        .modal input[type="text"],
+        .modal input[type="email"] {
+            width: 100%;
+            padding: 0.6rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.06);
+            background: rgba(255,255,255,0.02);
+            color: var(--light);
+        }
+        .modal .actions { display:flex; gap:0.75rem; margin-top: 0.75rem; justify-content:flex-end; flex-wrap:wrap; }
+        .modal .error { color: #ffb4b4; font-size: 0.9rem; margin-top:0.25rem; display:none; }
+
+        /* Success screen inside modal */
+        .modal .success { display: none; text-align: center; }
+        .modal .success.show { display: block; }
+
+        /* Small responsive tweaks */
+        @media (max-width:600px) { .modal { padding: 1rem; } }
+
+        /* Video Section */
+        .video-section { padding: 6rem 2rem; background: var(--dark); position: relative; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; font-weight: 700; }
+        .video-container { position: relative; max-width: 900px; margin: 0 auto; border-radius: 20px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8); border: 2px solid rgba(99,102,241,0.3); background: #000; }
+        .video-responsive { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; }
+        .video-responsive iframe, .video-responsive video { position: absolute; top:0; left:0; width:100%; height:100%; }
+
+        /* Requirements Section */
+        .requirements { padding: 6rem 2rem; background: linear-gradient(to bottom, var(--dark), var(--darker)); }
+        .req-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:2rem; margin-top:3rem; }
+        .req-card { background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:2rem; text-align:center; transition: all 0.3s; position: relative; overflow:hidden; }
+        .req-card::before { content: ''; position:absolute; top:0; left:0; right:0; height:3px; background: linear-gradient(90deg, var(--primary), var(--accent)); transform: scaleX(0); transition: transform 0.3s; }
+        .req-card:hover { transform: translateY(-5px); border-color: var(--primary); background: rgba(255,255,255,0.05); }
+        .req-icon { font-size:3rem; margin-bottom:1rem; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .req-card h3 { font-size:1.3rem; margin-bottom:0.5rem; }
+        .req-card p { color: var(--gray); font-size:0.95rem; }
+
+        /* Includes */
+        .includes { padding: 6rem 2rem; background: var(--darker); }
+        .includes-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap:2rem; margin-top:3rem; }
+        .include-card { display:flex; gap:1.5rem; padding:2rem; background: rgba(255,255,255,0.02); border-radius:15px; border:1px solid rgba(255,255,255,0.05); transition: all 0.3s; }
+        .include-card:hover { background: rgba(255,255,255,0.05); transform: translateX(10px); border-color: var(--secondary); }
+        .include-icon { font-size:2rem; color: var(--accent); flex-shrink:0; }
+        .include-content h3 { margin-bottom:0.5rem; font-size:1.2rem; }
+        .include-content p { color: var(--gray); font-size:0.9rem; line-height:1.5; }
+
+        /* Gallery */
+        .gallery { padding:6rem 2rem; background: var(--dark); }
+        .gallery-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap:2rem; margin-top:3rem; }
+        .gallery-item { position:relative; border-radius:15px; overflow:hidden; aspect-ratio:1; cursor:pointer; transition: transform 0.3s; }
+        .gallery-item:hover { transform: scale(1.05); }
+        .gallery-item img { width:100%; height:100%; object-fit:cover; }
+        .gallery-overlay { position:absolute; bottom:0; left:0; right:0; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); padding:2rem; transform: translateY(100%); transition: transform 0.3s; }
+        .gallery-item:hover .gallery-overlay { transform: translateY(0); }
+
+        /* FAQ */
+        .faq { padding:6rem 2rem; background: var(--darker); }
+        .faq-container { max-width:800px; margin:3rem auto 0; }
+        .faq-item { margin-bottom:1rem; border:1px solid rgba(255,255,255,0.1); border-radius:15px; overflow:hidden; transition: all 0.3s; }
+        .faq-item:hover { border-color: var(--primary); }
+        .faq-question { padding:1.5rem; background: rgba(255,255,255,0.02); cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-weight:600; transition: all 0.3s; }
+        .faq-question:hover { background: rgba(255,255,255,0.05); }
+        .faq-question i { transition: transform 0.3s; color: var(--primary); }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+        .faq-answer { max-height:0; overflow:hidden; transition: max-height 0.3s ease-out; background: rgba(255,255,255,0.01); }
+        .faq-item.active .faq-answer { max-height: 500px; }
+        .faq-answer p { padding:1.5rem; color: var(--gray); }
+
+        /* Payment */
+        .payment { padding:6rem 2rem; background: linear-gradient(to bottom, var(--darker), var(--dark)); text-align:center; }
+        .payment-methods { display:flex; justify-content:center; gap:2rem; flex-wrap:wrap; margin-top:3rem; }
+        .payment-card { background: rgba(255,255,255,0.05); border:2px solid rgba(255,255,255,0.1); border-radius:20px; padding:2rem 3rem; min-width:250px; transition: all 0.3s; }
+        .payment-card:hover { border-color: var(--success); transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .payment-card i { font-size:3rem; margin-bottom:1rem; color: var(--success); }
+        .payment-card h3 { margin-bottom:0.5rem; }
+        .payment-card p { color: var(--gray); font-size:0.9rem; }
+        .zelle-note { margin-top:2rem; padding:1rem; background: rgba(16,185,129,0.1); border:1px solid var(--success); border-radius:10px; display:inline-block; color: var(--gray); }
+
+        /* Footer */
+        footer { padding:4rem 2rem 2rem; background: var(--darker); border-top:1px solid rgba(255,255,255,0.1); }
+        .footer-content { max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:2rem; }
+        .social-links { display:flex; gap:1.5rem; }
+        .social-links a { width:50px; height:50px; border-radius:50%; background: rgba(255,255,255,0.05); display:flex; align-items:center; justify-content:center; color: var(--light); font-size:1.5rem; transition: all 0.3s; border:1px solid rgba(255,255,255,0.1); }
+        .social-links a:hover { background: var(--primary); transform: translateY(-3px); border-color: var(--primary); }
+        .footer-brand { font-size:1.5rem; font-weight:700; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* Responsive */
+        @media (max-width:768px) { .benefits-hero { flex-direction:column; gap:1rem; } .req-grid, .includes-grid { grid-template-columns:1fr; } .payment-methods { flex-direction:column; align-items:center; } .footer-content { flex-direction:column; text-align:center; } }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width:10px; }
+        ::-webkit-scrollbar-track { background: var(--darker); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius:5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--secondary); }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section (kept as before) -->
+    <section class="hero">
+        <div class="hero-content animate-in">
+            <div class="badge">🔥 Más de 1,000 personas ya están recibiendo productos gratis</div>
+            <h1>
+                Recibe <span class="highlight">Productos GRATIS</span><br>
+                de Amazon sin ser Influencer
+            </h1>
+            <p class="subtitle">
+                Obtén productos completamente GRATIS solo por escribir tu opinión honesta. 
+                Sin mostrar tu rostro, sin publicar en redes sociales.
+            </p>
+            <div class="benefits-hero">
+                <div class="benefit-item"><i class="fas fa-check-circle"></i><span>Sin mostrar tu rostro</span></div>
+                <div class="benefit-item"><i class="fas fa-check-circle"></i><span>Sin publicar en redes</span></div>
+                <div class="benefit-item"><i class="fas fa-check-circle"></i><span>100% Remoto</span></div>
+            </div>
+            <a href="#payment" class="cta-button">Quiero empezar ahora <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+        <div class="container">
+            <h2 class="section-title">Mira cómo funciona 👇</h2>
+            <div class="video-container">
+                <div class="video-responsive" id="video-wrapper">
+                    <iframe id="youtube-embed"
+                        src="https://www.youtube.com/embed/vK1VECAl5AU"
+                        title="Video explicativo"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requirements, Includes, Gallery, FAQ (kept unchanged) -->
+    <section class="requirements">
+        <div class="container">
+            <h2 class="section-title">¿Qué necesitas?</h2>
+            <div class="req-grid">
+                <div class="req-card">
+                    <div class="req-icon"><i class="fas fa-language"></i></div>
+                    <h3>Inglés Básico</h3>
+                    <p>O usar traductor. No necesitas ser experto.</p>
+                </div>
+                <div class="req-card">
+                    <div class="req-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>Dirección en USA</h3>
+                    <p>Vivir allí o tener casillero internacional</p>
+                </div>
+                <div class="req-card">
+                    <div class="req-icon"><i class="fab fa-amazon"></i></div>
+                    <h3>Cuenta de Amazon</h3>
+                    <p>Activa y en buen estado</p>
+                </div>
+                <div class="req-card">
+                    <div class="req-icon"><i class="fab fa-paypal"></i></div>
+                    <h3>Cuenta PayPal</h3>
+                    <p>Para recibir pagos adicionales</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="includes">
+        <div class="container">
+            <h2 class="section-title">¿Qué incluye la guía? 🎁</h2>
+            <div class="includes-grid">
+                <div class="include-card">
+                    <div class="include-icon"><i class="fas fa-gift"></i></div>
+                    <div class="include-content">
+                        <h3>Productos GRATIS</h3>
+                        <p>Acceso ilimitado a productos sin costo alguno</p>
+                    </div>
+                </div>
+                <div class="include-card">
+                    <div class="include-icon"><i class="fas fa-address-book"></i></div>
+                    <div class="include-content">
+                        <h3>+50 Proveedores Verificados</h3>
+                        <p>Lista actualizada de vendedores confiables</p>
+                    </div>
+                </div>
+                <div class="include-card">
+                    <div class="include-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="include-content">
+                        <h3>Derechos de Reventa</h3>
+                        <p>Vende los productos y genera ingresos extra</p>
+                    </div>
+                </div>
+                <div class="include-card">
+                    <div class="include-icon"><i class="fas fa-shopping-bag"></i></div>
+                    <div class="include-content">
+                        <h3>Cupones Victoria's Secret</h3>
+                        <p>Descuentos exclusivos en marcas top</p>
+                    </div>
+                </div>
+                <div class="include-card">
+                    <div class="include-icon"><i class="fas fa-camera"></i></div>
+                    <div class="include-content">
+                        <h3>Reseñas Pagadas</h3>
+                        <p>Gana dinero extra por reseñas con foto/video</p>
+                    </div>
+                </div>
+                <div class="include-card">
+                    <div class="include-icon"><i class="fas fa-video"></i></div>
+                    <div class="include-content">
+                        <h3>Videos Tutoriales</h3>
+                        <p>No es PDF aburrido, te muestro el paso a paso en video</p>
+                    </div>
+                </div>
+                <div class="include-card">
+                    <div class="include-icon"><i class="fas fa-headset"></i></div>
+                    <div class="include-content">
+                        <h3>Soporte Personalizado</h3>
+                        <p>Asistencia directa para resolver tus dudas</p>
+                    </div>
+                </div>
+                <div class="include-card">
+                    <div class="include-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="include-content">
+                        <h3>Grupo Exclusivo de WhatsApp</h3>
+                        <p>Comunidad privada con ofertas y trucos diarios</p>
+                    </div>
+                </div>
+                <div class="include-card">
+                    <div class="include-icon"><i class="fas fa-file-excel"></i></div>
+                    <div class="include-content">
+                        <h3>Plantilla Excel</h3>
+                        <p>Organiza tus pedidos y regalos como profesional</p>
+                    </div>
+                </div>
+                <div class="include-card">
+                    <div class="include-icon"><i class="fas fa-rocket"></i></div>
+                    <div class="include-content">
+                        <h3>Bono: Negocio Escalable</h3>
+                        <p>Te comparto mi modelo de negocio con costos mínimos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <div class="container">
+            <h2 class="section-title">Resultados Reales 📦</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Producto recibido">
+                    <div class="gallery-overlay"><p>Cámara Sony recibida gratis</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Producto recibido">
+                    <div class="gallery-overlay"><p>Audífonos premium</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Producto recibido">
+                    <div class="gallery-overlay"><p>Zapatillas deportivas</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">Preguntas Frecuentes</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">¿Necesito ser influencer?<i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer"><p>¡No! Esa es la belleza de esta guía. No necesitas ser influencer ni tener seguidores en redes sociales. Simplemente escribes reseñas honestas en Amazon.</p></div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Necesito mostrar mi cara o publicar en redes sociales?<i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer"><p>¡Absolutamente no! Solo necesitas escribir reseñas de texto en Amazon. No se requieren fotos o videos tuyos.</p></div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué tan pronto puedo empezar a recibir productos gratis?<i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer"><p>¡Muchos de nuestros clientes reciben su primer producto gratis dentro de 1-3 días después de seguir nuestra guía!</p></div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué tipo de productos puedo recibir?<i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer"><p>De todo, desde electrónicos y gadgets de cocina hasta productos de belleza, decoración para el hogar y mucho más. Nuestra guía incluye proveedores de varias categorías.</p></div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué pasa si tengo preguntas después de comprar?<i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer"><p>Brindamos soporte completo por correo electrónico y WhatsApp. ¡Solo contáctanos y te ayudaremos a comenzar!</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment -->
+    <section class="payment" id="payment">
+        <div class="container">
+            <h2 class="section-title">Métodos de Pago 💳</h2>
+            <p style="color: var(--gray); margin-bottom: 2rem;">Elige la opción más conveniente para ti</p>
+            <div class="payment-methods">
+                <div class="payment-card"><i class="fab fa-paypal"></i><h3>PayPal</h3><p><a id="paypal-link" href="https://www.paypal.com/ncp/payment/48PJGTY544RUJ" target="_blank" rel="noopener noreferrer" style="color:var(--gray); text-decoration:underline;">Pagar con PayPal</a></p></div>
+                <div class="payment-card"><i class="fas fa-money-bill-wave"></i><h3>Zelle</h3><p id="zelle-info">Mercedes Rios<br>7867078691</p></div>
+                <div class="payment-card"><i class="fas fa-university"></i><h3>Transferencia Pichincha</h3><p id="bank-info">Ecuador 🇪🇨<br>Pedir datos por IG: <a id="ig-link" href="https://instagram.com/LIFEOFNENA" target="_blank" rel="noopener noreferrer" style="color:var(--gray); text-decoration:underline;">@LIFEOFNENA</a></p></div>
+            </div>
+            <div class="zelle-note"><i class="fas fa-info-circle"></i> Si pagas por Zelle, envía el comprobante al número de WhatsApp</div>
+            <div style="margin-top: 1.75rem; display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+                <a id="wa-button" href="https://wa.me/17867078691" class="cta-wa" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Enviar comprobante por WhatsApp</a>
+                <button id="open-pdf-modal" class="cta-validate" type="button"><i class="fas fa-file-pdf"></i> Recibir PDF (Validar)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">LifeOfNena</div>
+            <div class="social-links">
+                <a id="ig-footer" href="https://instagram.com/LIFEOFNENA" target="_blank" title="Instagram" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                <a id="wa-footer" href="https://wa.me/17867078691" target="_blank" title="WhatsApp Business" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p style="color: var(--gray); font-size: 0.9rem;">© 2024 LifeOfNena. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal for PDF validation / confirmation -->
+    <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button id="close-modal" style="float:right; background:none; border:none; color:var(--gray); font-size:1.1rem; cursor:pointer;" aria-label="Cerrar">✕</button>
+            <h3 id="modal-title">Confirmar para recibir el PDF</h3>
+            <p>Ingresa tu nombre y correo para enviarte el PDF. Luego abre WhatsApp para enviar el comprobante.</p>
+            <form id="pdf-form">
+                <div class="field"><label for="user-name">Nombre</label><input id="user-name" name="name" type="text" placeholder="Tu nombre completo" required></div>
+                <div class="field"><label for="user-email">Correo electrónico</label><input id="user-email" name="email" type="email" placeholder="tu@correo.com" required><div id="email-error" class="error">Introduce un correo válido.</div></div>
+                <div class="actions"><button type="button" id="cancel-modal" class="cta-validate" aria-label="Cancelar">Cancelar</button><button type="submit" class="cta-wa" aria-label="Confirmar y abrir WhatsApp"><i class="fas fa-check"></i> Confirmar</button></div>
+            </form>
+            <div id="modal-success" class="success" aria-hidden="true">
+                <p style="margin-bottom:1rem;">¡Gracias, <span id="success-name"></span>! Estamos listos para enviarte el PDF.</p>
+                <p style="color:var(--gray); margin-bottom:1rem;">Pulsa el botón para abrir WhatsApp con un mensaje prellenado y adjuntar tu comprobante.</p>
+                <div style="display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap;"><a id="wa-send-link" class="cta-wa" href="#" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Abrir WhatsApp</a><button id="modal-close-ok" class="cta-validate" type="button">Cerrar</button></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Basic config (puedes cambiar aquí)
+        const CONFIG = {
+            waNumber: "17867078691",
+            whatsappPrefillTemplate: "Hola, soy {name}. Mi correo es {email}. Solicito el PDF de la guía. Gracias."
+        };
+
+        // Modal elements
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const openModalBtn = document.getElementById('open-pdf-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const cancelModalBtn = document.getElementById('cancel-modal');
+        const pdfForm = document.getElementById('pdf-form');
+        const emailInput = document.getElementById('user-email');
+        const nameInput = document.getElementById('user-name');
+        const emailError = document.getElementById('email-error');
+
+        const modalSuccess = document.getElementById('modal-success');
+        const modalFormArea = pdfForm;
+        const successName = document.getElementById('success-name');
+        const waSendLink = document.getElementById('wa-send-link');
+        const modalCloseOk = document.getElementById('modal-close-ok');
+
+        function openModal() {
+            modalBackdrop.classList.add('show');
+            modalBackdrop.setAttribute('aria-hidden', 'false');
+            modalFormArea.style.display = 'block';
+            modalSuccess.classList.remove('show');
+            modalSuccess.setAttribute('aria-hidden', 'true');
+            emailError.style.display = 'none';
+            nameInput.value = '';
+            emailInput.value = '';
+            nameInput.focus();
+        }
+
+        function closeModal() { modalBackdrop.classList.remove('show'); modalBackdrop.setAttribute('aria-hidden', 'true'); }
+
+        openModalBtn.addEventListener('click', openModal);
+        closeModalBtn.addEventListener('click', closeModal);
+        cancelModalBtn.addEventListener('click', closeModal);
+        modalCloseOk.addEventListener('click', closeModal);
+
+        function isValidEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+
+        pdfForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = (nameInput.value || '').trim();
+            const email = (emailInput.value || '').trim();
+            if (!isValidEmail(email)) { emailError.style.display = 'block'; emailInput.focus(); return; } else { emailError.style.display = 'none'; }
+            successName.textContent = name ? name : 'usuario';
+            modalFormArea.style.display = 'none';
+            modalSuccess.classList.add('show');
+            modalSuccess.setAttribute('aria-hidden', 'false');
+            const template = CONFIG.whatsappPrefillTemplate.replace('{name}', name).replace('{email}', email);
+            const waHref = "https://wa.me/" + encodeURIComponent(CONFIG.waNumber) + "?text=" + encodeURIComponent(template);
+            waSendLink.href = waHref;
+        });
+
+        modalBackdrop.addEventListener('click', function(e) { if (e.target === modalBackdrop) closeModal(); });
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && modalBackdrop.classList.contains('show')) closeModal(); });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => { question.addEventListener('click', () => { const item = question.parentElement; const isActive = item.classList.contains('active'); document.querySelectorAll('.faq-item').forEach(faq => { faq.classList.remove('active'); }); if (!isActive) item.classList.add('active'); }); });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => { anchor.addEventListener('click', function (e) { e.preventDefault(); const target = document.querySelector(this.getAttribute('href')); if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }); });
+
+        // Animation on scroll
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.style.opacity = "1"; entry.target.style.transform = "translateY(0)"; } }); }, observerOptions);
+        document.querySelectorAll('.req-card, .include-card, .gallery-item').forEach(el => { el.style.opacity = "0"; el.style.transform = "translateY(20px)"; el.style.transition = "all 0.6s ease-out"; observer.observe(el); });
+    </script>
+</body>
+</html>
